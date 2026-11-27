@@ -58,6 +58,19 @@ Why legacy: in Open WebUI 0.13's default (native) mode the Image button only wor
 the built-in `generate_image` tool, and built-in tools are off here because they add ~7,400 tokens to
 every prompt. In legacy mode the Image button sends the prompt straight to ComfyUI.
 
+## Automatic cleanup of /opt/comfyui/output
+
+ComfyUI keeps a copy of every image it renders (~350-400 KB each). Open WebUI stores its own copy
+for the chat, so old ComfyUI copies can be deleted safely.
+
+```sh
+cp setup/comfyui/cleanup-output.sh /opt/comfyui/ && chmod 755 /opt/comfyui/cleanup-output.sh
+(crontab -l 2>/dev/null; echo '30 3 * * * /opt/comfyui/cleanup-output.sh') | crontab -
+journalctl -t comfyui-cleanup        # see what each run removed
+```
+
+Deletes `.png/.jpg/.webp` older than 7 days (edit `KEEP_DAYS`), daily at 03:30 UTC.
+
 ## Test without Open WebUI
 
 ```sh
