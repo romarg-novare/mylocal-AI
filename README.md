@@ -1,11 +1,19 @@
 # openweb-ui
 
-GitHub Pages landing page that links to my self-hosted Open WebUI:
+My self-hosted AI agent: Open WebUI + Ollama on a CPU-only VM, published over HTTPS.
 
-**https://stt-mylocal.tail1debba.ts.net**
+- **Chat:** https://stt-mylocal.tail1debba.ts.net (sign-in required; public sign-up disabled)
+- **Landing page:** https://romarg-novare.github.io/openweb-ui/
+- **Full setup, rebuild steps, benchmarks and troubleshooting:** [`setup/README.md`](setup/README.md)
 
-- Open WebUI v0.13.5 + Ollama (`local-agent`, Qwen3.5 35B-A3B) on a CPU-only VM
-- Exposed publicly over HTTPS with Tailscale Funnel
-- Sign-in required; public sign-up is disabled
+| Path | What |
+|---|---|
+| `index.html` | GitHub Pages landing page with the chat link |
+| `setup/ollama/` | Ollama service tuning and the `local-agent` Modelfile |
+| `setup/open-webui/` | Env file template, `docker run` script, settings script |
+| `setup/tailscale/` | Tailscale Funnel install and public HTTPS steps |
+| `setup/benchmarks/` | Speed and tool-calling benchmark |
 
-To publish: Settings → Pages → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)**.
+Stack: Open WebUI v0.13.5 · Ollama 0.40.18 · `local-agent` (qwen3.5:35b-a3b) · Tailscale Funnel.
+
+GitHub Pages publishes from `main`, folder `/ (root)`.

@@ -1,0 +1,24 @@
+# local-agent: Qwen3.5 35B-A3B (mixture-of-experts, ~3B active params per token)
+# Fast on CPU because only ~3B parameters are used per token; ~11 tok/s on 10 Xeon cores.
+#
+# Build:
+#   ollama pull qwen3.5:35b-a3b          # 21 GB download
+#   ollama create local-agent -f Modelfile.local-agent
+#
+# Do NOT name the model "agent": Open WebUI 0.13 reserves the "agent:" prefix
+# and rejects it with "Invalid agent model".
+FROM qwen3.5:35b-a3b
+
+PARAMETER num_ctx 16384
+# 9 of 10 cores: leaves one core for the OS/Open WebUI.
+# 10 threads is only ~1% faster and collapses (to <1 tok/s) when anything else uses a core.
+PARAMETER num_thread 9
+
+# Qwen-recommended sampling for agent / tool use
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+
+# Note: thinking cannot be disabled in a Modelfile ("unknown parameter 'think'").
+# It is turned off per request instead: Open WebUI sends think=false (see open-webui.env).
