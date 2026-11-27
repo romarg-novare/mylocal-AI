@@ -65,6 +65,14 @@ Then set the concise system prompt: **Settings → General → System Prompt**:
 
 > Be concise. Answer directly in as few words as needed. Use short bullet points instead of long paragraphs. Skip introductions, summaries and repetition. Give more detail only when asked.
 
+Then create the **MyLocal Assistant** model profile (display name, avatar, description, public access) and clean UI defaults:
+
+```sh
+docker cp setup/open-webui/create-model-profile.py open-webui:/tmp/p.py
+docker exec -w /app/backend -e PYTHONPATH=/app/backend open-webui python3 /tmp/p.py
+docker restart open-webui
+```
+
 Existing install instead of a fresh one? Use [`open-webui/apply-settings.py`](open-webui/apply-settings.py).
 
 ### 4. Public HTTPS
