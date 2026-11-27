@@ -21,7 +21,32 @@ SETTINGS = {
     "task.model.default": "local-agent:latest",
     "models.default_params": {"think": False},
     "task.model.params": {"think": False},
-    "models.default_metadata": {"capabilities": {"builtin_tools": False}},
+    "models.default_metadata": {
+        "capabilities": {"builtin_tools": False},
+        "description": "Qwen3.5 35B-A3B running locally on CPU. Fast, concise answers; thinking off by default.",
+    },
+    # New-chat screen suggestions
+    "ui.prompt_suggestions": [
+        {"title": ["Explain a command", "what it does, flag by flag"],
+         "content": "Explain this Linux command flag by flag: "},
+        {"title": ["Troubleshoot my server", "high load, low CPU usage"],
+         "content": "My Linux server's load average is high but CPU usage is low. What should I check first?"},
+        {"title": ["Write a one-liner", "bash, find, awk or sed"],
+         "content": "Write a bash one-liner that "},
+        {"title": ["Summarize this", "key points as bullets"],
+         "content": "Summarize the key points of this as short bullets:\n\n"},
+        {"title": ["Draft a message", "short and professional"],
+         "content": "Draft a short, professional message to "},
+        {"title": ["Review my config", "find mistakes and risks"],
+         "content": "Review this config for mistakes and security risks:\n\n"},
+    ],
+    # Dismissible info banner at the top of the chat
+    "ui.banners": [{
+        "id": "mylocal-cpu-note", "type": "info", "title": "",
+        "content": "Runs privately on a CPU-only server. Replies start in a few seconds and finish in about 15-20 s. "
+                   "For harder problems, turn on Think in Chat Controls (slower, deeper answers).",
+        "dismissible": True, "timestamp": int(time.time()),
+    }],
     "task.title.enable": True,
     "task.tags.enable": False,
     "task.follow_up.enable": False,
