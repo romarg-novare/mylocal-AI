@@ -9,7 +9,7 @@
 # and rejects it with "Invalid agent model".
 FROM qwen3.5:35b-a3b
 
-PARAMETER num_ctx 16384
+PARAMETER num_ctx 32768
 # 9 of 10 cores: leaves one core for the OS/Open WebUI.
 # 10 threads is only ~1% faster and collapses (to <1 tok/s) when anything else uses a core.
 PARAMETER num_thread 9

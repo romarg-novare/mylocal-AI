@@ -15,7 +15,7 @@ Open WebUI v0.13.5   (Docker, host network, port 8080)
    ▼
 Ollama 0.40.18       (systemd, port 11434)
    ▼
-local-agent          (qwen3.5:35b-a3b, 9 threads, 16k context)
+local-agent          (qwen3.5:35b-a3b, 9 threads, 32k context)
 ```
 
 ## Current state
@@ -24,7 +24,7 @@ local-agent          (qwen3.5:35b-a3b, 9 threads, 16k context)
 |---|---|---|
 | VM | Ubuntu 24.04, 10 vCPU (Xeon Gold 6252, AVX-512), 62 GB RAM, no GPU, text-only (no desktop) | — |
 | Ollama | 0.40.18, one model at a time, 30 min keep-alive, flash attention, q8_0 KV cache | [`ollama/override.conf`](ollama/override.conf) |
-| Model | `local-agent` = qwen3.5:35b-a3b (22 GB), 9 threads, 16k ctx | [`ollama/Modelfile.local-agent`](ollama/Modelfile.local-agent) |
+| Model | `local-agent` = qwen3.5:35b-a3b (22 GB), 9 threads, 32k ctx (model max 262k) | [`ollama/Modelfile.local-agent`](ollama/Modelfile.local-agent) |
 | Open WebUI | v0.13.5 in Docker, volume `open-webui`, branded **MyLocal AI** with prompt suggestions and an info banner | [`open-webui/`](open-webui/) |
 | Public access | Tailscale Funnel → https://stt-mylocal.tail1debba.ts.net | [`tailscale/`](tailscale/README.md) |
 | Landing page | GitHub Pages from `main` / root | [`../index.html`](../index.html) |
