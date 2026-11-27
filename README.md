@@ -2,7 +2,7 @@
 
 GitHub Pages landing page that links to my self-hosted Open WebUI:
 
-**https://vm1.tail1debba.ts.net**
+**https://stt-mylocal.tail1debba.ts.net**
 
 - Open WebUI v0.13.5 + Ollama (`local-agent`, Qwen3.5 35B-A3B) on a CPU-only VM
 - Exposed publicly over HTTPS with Tailscale Funnel
