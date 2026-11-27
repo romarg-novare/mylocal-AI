@@ -71,6 +71,17 @@ journalctl -t comfyui-cleanup        # see what each run removed
 
 Deletes `.png/.jpg/.webp` older than 7 days (edit `KEEP_DAYS`), daily at 03:30 UTC.
 
+## Auto-unload the model when idle
+
+Loaded, ComfyUI holds ~18.5 GiB of RAM (SDXL-Turbo unpacked to fp32 on CPU). After 15 idle minutes
+it is told to free it via `POST /free` (~18.5 → 8-10 GiB). The next image takes ~4 s longer.
+
+```sh
+cp setup/comfyui/idle-unload.py /opt/comfyui/ && chmod 755 /opt/comfyui/idle-unload.py
+(crontab -l 2>/dev/null; echo '*/5 * * * * /opt/comfyui/idle-unload.py') | crontab -
+journalctl -t comfyui-idle-unload    # see each unload
+```
+
 ## Test without Open WebUI
 
 ```sh
