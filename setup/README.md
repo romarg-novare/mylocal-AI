@@ -129,6 +129,7 @@ Threads (local-agent, desktop off):
 | Default model not selected | Open WebUI matches IDs exactly; `agent` ≠ `agent:latest` | Use full IDs like `local-agent:latest` |
 | Long, slow answers | Model writes ~700 tokens for simple questions | Concise system prompt (above) |
 | `spice-vdagent` stuck at **100% CPU** for 13 days | Known desktop-agent hang under SPICE remote desktop | Restart it, or run the VM text-only (step 5) |
+| Open WebUI image button: "An error occurred while generating an image", nothing reaches ComfyUI | 0.13 reads image engines from `images.connections`; old `image_generation.*` keys are only migrated once at first start | Run `comfyui/owui-image-connection.py` |
 | Tailscale "can't connect until your tailnet admin chooses a plan" | Logged in with the work account → company tailnet | `tailscale logout`, log in with a personal (GitHub) account |
 | Funnel URL dead after rename | Funnel config is tied to the old hostname | `tailscale funnel reset && tailscale funnel --bg 8080` |
 

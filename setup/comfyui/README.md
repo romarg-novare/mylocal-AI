@@ -41,8 +41,15 @@ docker run -d --name comfyui --restart unless-stopped --network host \
 
 ```sh
 docker cp setup/comfyui/owui-image-settings.py open-webui:/tmp/i.py
-docker exec open-webui python3 /tmp/i.py && docker restart open-webui
+docker exec open-webui python3 /tmp/i.py
+docker cp setup/comfyui/owui-image-connection.py open-webui:/tmp/c.py
+docker exec -w /app/backend -e PYTHONPATH=/app/backend open-webui python3 /tmp/c.py
+docker restart open-webui
 ```
+
+Both scripts are needed. Open WebUI 0.13 reads image engines from the `images.connections` list;
+the older `image_generation.*` keys alone are ignored after the first start, which shows up as
+"An error occurred while generating an image" with nothing reaching ComfyUI.
 
 This sets the ComfyUI engine, the SDXL-Turbo workflow and node mapping, 512×512 / 2 steps,
 turns off LLM prompt rewriting (saves ~15 s), and sets function calling to **legacy**.
