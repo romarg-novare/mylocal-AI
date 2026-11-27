@@ -94,6 +94,28 @@ systemctl isolate multi-user.target       # stop desktop now (closes desktop app
 # Revert: systemctl set-default graphical.target && systemctl start gdm
 ```
 
+### 7. Disable services that always fail (optional)
+
+On this VM both failed at every boot and do nothing useful:
+
+```sh
+systemctl disable systemd-networkd-wait-online.service ubuntu-advantage.service
+systemctl reset-failed
+# Revert: systemctl enable <name>
+```
+
+- `systemd-networkd-wait-online`: NetworkManager runs the network (`networkctl` shows every link
+  "unmanaged"), so it always timed out after ~2 min. `NetworkManager-wait-online` stays enabled,
+  so services that need the network still wait for it.
+- `ubuntu-advantage`: Ubuntu Pro auto-attach only works on cloud images; `pro attach` still works manually.
+
+### 8. Scheduled jobs (root crontab)
+
+```
+30 3 * * *  /opt/comfyui/cleanup-output.sh   # delete ComfyUI output images older than 7 days
+*/5 * * * * /opt/comfyui/idle-unload.py      # unload ComfyUI model after 15 idle minutes
+```
+
 ## Benchmark
 
 ```sh

@@ -19,7 +19,9 @@ SETTINGS = {
     "webui.url": "https://stt-mylocal.tail1debba.ts.net",
     "ui.default_models": "local-agent:latest",
     "task.model.default": "local-agent:latest",
-    "models.default_params": {"think": False},
+    # think off: Qwen3.5 thinks by default (minutes per answer on CPU)
+    # function_calling legacy: needed for the chat Image button (built-in tools are off)
+    "models.default_params": {"think": False, "function_calling": "legacy"},
     "task.model.params": {"think": False},
     "models.default_metadata": {
         "capabilities": {"builtin_tools": False},
