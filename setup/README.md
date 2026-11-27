@@ -16,6 +16,8 @@ Open WebUI v0.13.5   (Docker, host network, port 8080)
 Ollama 0.40.18       (systemd, port 11434)
    ▼
 local-agent          (qwen3.5:35b-a3b, 9 threads, 32k context)
+
+Open WebUI ──► ComfyUI v0.45.0 (127.0.0.1:8188, CPU) ──► SDXL-Turbo   [Image button]
 ```
 
 ## Current state
@@ -26,6 +28,7 @@ local-agent          (qwen3.5:35b-a3b, 9 threads, 32k context)
 | Ollama | 0.40.18, one model at a time, 30 min keep-alive, flash attention, q8_0 KV cache | [`ollama/override.conf`](ollama/override.conf) |
 | Model | `local-agent` = qwen3.5:35b-a3b (22 GB), 9 threads, 32k ctx (model max 262k) | [`ollama/Modelfile.local-agent`](ollama/Modelfile.local-agent) |
 | Open WebUI | v0.13.5 in Docker, volume `open-webui`, branded **MyLocal AI** with prompt suggestions and an info banner | [`open-webui/`](open-webui/) |
+| Image generation | ComfyUI v0.45.0 (CPU, Docker) + SDXL-Turbo, ~13 s per 512×512 image, Image button in chat | [`comfyui/`](comfyui/README.md) |
 | Public access | Tailscale Funnel → https://stt-mylocal.tail1debba.ts.net | [`tailscale/`](tailscale/README.md) |
 | Landing page | GitHub Pages from `main` / root | [`../index.html`](../index.html) |
 
@@ -75,11 +78,15 @@ docker restart open-webui
 
 Existing install instead of a fresh one? Use [`open-webui/apply-settings.py`](open-webui/apply-settings.py).
 
-### 4. Public HTTPS
+### 4. Image generation (optional)
+
+See [`comfyui/README.md`](comfyui/README.md).
+
+### 5. Public HTTPS
 
 See [`tailscale/README.md`](tailscale/README.md).
 
-### 5. Free the CPU (recommended)
+### 6. Free the CPU (recommended)
 
 ```sh
 systemctl set-default multi-user.target   # boot without desktop
