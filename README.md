@@ -1,9 +1,9 @@
-# openweb-ui
+# myopenweb-ui
 
 My self-hosted AI agent: Open WebUI + Ollama on a CPU-only VM, published over HTTPS.
 
 - **Chat:** https://stt-mylocal.tail1debba.ts.net (sign-in required; public sign-up disabled)
-- **Landing page:** https://romarg-novare.github.io/openweb-ui/
+- **Landing page:** https://romarg-novare.github.io/myopenweb-ui/
 - **Full setup, rebuild steps, benchmarks and troubleshooting:** [`setup/README.md`](setup/README.md)
 
 | Path | What |

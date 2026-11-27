@@ -6,7 +6,7 @@ Self-hosted AI chat/agent on a CPU-only VM: **Ollama** runs the model, **Open We
 Last updated: 2026-11-27
 
 ```
-Browser ──► GitHub Pages (romarg-novare.github.io/openweb-ui)
+Browser ──► GitHub Pages (romarg-novare.github.io/myopenweb-ui)
    │            └─ "Open AI Chat" link
    ▼
 https://stt-mylocal.tail1debba.ts.net   (Tailscale Funnel, Let's Encrypt HTTPS)
